@@ -4,73 +4,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UP Darpan News | हिंदी न्यूज़ पोर्टल</title>
 <meta name="description" content="UP Darpan News - उत्तर प्रदेश और देश की ताज़ा खबरें">
+<meta name="theme-color" content="#07111f">
+<title>UP Darpan News | हिंदी न्यूज़ पोर्टल</title>
+
 <style>
 :root{
- --bg:#07111f;--card:#101e30;--red:#ef343d;
- --gold:#f2bd55;--white:#f4f7fb;--muted:#aab8c9;
+ --bg:#07111f;
+ --card:#101e30;
+ --red:#ef343d;
+ --gold:#f2bd55;
+ --white:#f4f7fb;
+ --muted:#aab8c9;
+ --border:#263950;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);
-font-family:Arial,"Noto Sans Devanagari",sans-serif;line-height:1.7}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Arial,"Noto Sans Devanagari",sans-serif;
+ line-height:1.7;
+}
 a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
 .wrap{width:92%;max-width:1150px;margin:auto}
-header{background:#091525;padding:15px 0;border-bottom:1px solid #263950;position:sticky;top:0;z-index:10}
-.head{display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{background:var(--red);padding:10px 15px;border-radius:10px;font-size:25px;font-weight:bold}
+.hidden{display:none!important}
+
+header{
+ background:#091525;padding:14px 0;
+ border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:20;
+}
+.head{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:15px;
+}
 .brand{display:flex;align-items:center;gap:12px}
-.brand h1{font-size:22px;margin:0}
-.brand small{color:var(--gold)}
-nav{display:flex;gap:18px;align-items:center}
+.logo{
+ background:var(--red);padding:8px 15px;
+ border-radius:10px;font-size:26px;font-weight:bold;
+}
+.brand h1{font-size:21px;margin:0;line-height:1.4}
+.brand small{color:var(--gold);font-size:11px}
+nav{display:flex;gap:17px;align-items:center}
 nav a:hover{color:var(--gold)}
-button{cursor:pointer}
-.btn{background:var(--red);color:white;border:0;padding:10px 18px;border-radius:8px;font-weight:bold}
+
+.btn{
+ background:var(--red);color:white;border:0;
+ padding:10px 17px;border-radius:8px;
+ font-weight:bold;display:inline-block;
+}
 .btn:hover{opacity:.85}
-.login{background:transparent;border:1px solid var(--gold);color:var(--gold)}
-.tagline{background:linear-gradient(90deg,#8d1722,var(--red),#8d1722);text-align:center;padding:9px;font-weight:bold}
-.breaking{background:#101e30;padding:10px;text-align:center}
+.login{
+ background:transparent;color:var(--gold);
+ border:1px solid var(--gold);
+}
+.btn-secondary{background:#344a62}
+.btn-danger{background:#a91f2a}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+.tagline{
+ background:linear-gradient(90deg,#8d1722,var(--red),#8d1722);
+ text-align:center;padding:9px;font-weight:bold;
+}
+.breaking{
+ background:var(--card);padding:10px;text-align:center;
+}
 .breaking b{color:var(--gold);margin-right:10px}
-.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;padding:30px 0}
-.hero-main{min-height:340px;border-radius:15px;display:flex;align-items:end;padding:25px;
-background:linear-gradient(0deg,#030912 5%,#030912aa 60%,transparent),
-url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200') center/cover}
-.hero-main h2{font-size:36px;line-height:1.3;margin:10px 0}
-.pill{background:var(--red);padding:5px 10px;border-radius:5px;font-size:13px}
+
+.hero{
+ display:grid;grid-template-columns:1.5fr 1fr;
+ gap:20px;padding:30px 0;
+}
+.hero-main{
+ min-height:350px;border-radius:15px;
+ display:flex;align-items:end;padding:25px;
+ background:
+ linear-gradient(0deg,#030912 5%,#030912aa 60%,transparent),
+ url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200')
+ center/cover;
+}
+.hero-main h2{
+ font-size:36px;line-height:1.3;margin:10px 0;
+}
+.pill{
+ background:var(--red);padding:5px 10px;
+ border-radius:5px;font-size:13px;
+}
 .side{display:grid;gap:12px}
-.story{background:var(--card);padding:18px;border-radius:12px;border:1px solid #263950}
+.story{
+ background:var(--card);padding:18px;
+ border-radius:12px;border:1px solid var(--border);
+}
 .story h3{margin:0;font-size:17px}
 .story small{color:var(--gold)}
+
 section{padding:28px 0}
-.heading{font-size:26px;border-left:5px solid var(--red);padding-left:12px;margin-bottom:20px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.filter{background:var(--card);color:white;border:1px solid #263950;padding:8px 14px;border-radius:25px}
+.heading{
+ font-size:26px;border-left:5px solid var(--red);
+ padding-left:12px;margin-bottom:20px;
+}
+.filters{
+ display:flex;gap:8px;flex-wrap:wrap;
+ margin-bottom:18px;
+}
+.filter{
+ background:var(--card);color:white;
+ border:1px solid var(--border);
+ padding:8px 14px;border-radius:25px;
+}
 .filter.active{background:var(--red)}
-.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.news-card{background:var(--card);border:1px solid #263950;border-radius:13px;overflow:hidden}
-.news-img{height:140px;display:grid;place-items:center;font-size:45px;background:linear-gradient(135deg,#213b56,#101e30)}
+
+.news-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.news-card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:13px;overflow:hidden;
+}
+.news-img{
+ height:180px;display:grid;place-items:center;
+ font-size:45px;
+ background:linear-gradient(135deg,#213b56,#101e30);
+ overflow:hidden;
+}
+.news-img img{
+ width:100%;height:100%;object-fit:cover;
+}
 .news-body{padding:16px}
-.news-body h3{font-size:18px;line-height:1.5;margin:7px 0}
-.news-body p{color:var(--muted);font-size:14px}
-.category{color:var(--gold);font-size:13px;font-weight:bold}
-.blog-area{background:#0d1b2d;border-top:1px solid #263950;border-bottom:1px solid #263950}
-.blog-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.form-card,.post-card{background:var(--card);padding:20px;border:1px solid #263950;border-radius:13px;margin-bottom:12px}
-label{display:block;margin:12px 0 5px}
-input,textarea,select{width:100%;padding:12px;background:#091525;color:white;border:1px solid #344a62;border-radius:7px}
-textarea{min-height:130px;resize:vertical}
-.post-card p{white-space:pre-wrap;color:var(--muted)}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.about-box{background:var(--card);padding:22px;border-radius:13px}
-.about-box p{color:var(--muted)}
-footer{background:#040a12;padding:28px 0;color:var(--muted);margin-top:20px}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.modal-box{background:var(--card);padding:25px;border-radius:14px;width:100%;max-width:400px;position:relative}
-.close{position:absolute;right:15px;top:8px;background:none;color:white;border:0;font-size:25px}
+.news-body h3{
+ font-size:18px;line-height:1.5;margin:7px 0;
+}
+.news-body p{
+ color:var(--muted);font-size:14px;
+ white-space:pre-wrap;
+}
+.category{
+ color:var(--gold);font-size:13px;font-weight:bold;
+}
 .note{font-size:12px;color:var(--muted)}
+
+.blog-area{
+ background:#0d1b2d;
+ border-top:1px solid var(--border);
+ border-bottom:1px solid var(--border);
+}
+.blog-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+.form-card,.post-card{
+ background:var(--card);padding:20px;
+ border:1px solid var(--border);
+ border-radius:13px;margin-bottom:12px;
+}
+label{display:block;margin:12px 0 5px}
+input,textarea,select{
+ width:100%;padding:12px;
+ background:#091525;color:white;
+ border:1px solid #344a62;border-radius:7px;
+}
+input[type="file"]{padding:9px}
+textarea{min-height:130px;resize:vertical}
+.post-card p{
+ white-space:pre-wrap;color:var(--muted);
+}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.status{
+ padding:10px;border-radius:8px;
+ background:#091525;color:var(--gold);
+ margin:10px 0;font-size:14px;
+}
+.admin-top{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap;
+}
+.about{
+ display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+.about-box{
+ background:var(--card);padding:22px;
+ border-radius:13px;
+}
+.about-box p{color:var(--muted)}
+footer{
+ background:#040a12;padding:28px 0;
+ color:var(--muted);margin-top:20px;
+}
+
+.modal{
+ display:none;position:fixed;inset:0;
+ background:#000c;z-index:50;
+ align-items:center;justify-content:center;padding:15px;
+}
+.modal.show{display:flex}
+.modal-box{
+ background:var(--card);padding:25px;
+ border-radius:14px;width:100%;max-width:410px;
+ position:relative;border:1px solid var(--border);
+}
+.close{
+ position:absolute;right:15px;top:8px;
+ background:none;color:white;border:0;font-size:25px;
+}
+
 @media(max-width:850px){
- nav{display:none;position:absolute;top:70px;left:0;right:0;background:#091525;padding:20px;flex-direction:column}
+ nav{
+  display:none;position:absolute;top:70px;
+  left:0;right:0;background:#091525;
+  padding:20px;flex-direction:column;
+ }
  nav.open{display:flex}
  .hero{grid-template-columns:1fr}
  .news-grid{grid-template-columns:repeat(2,1fr)}
@@ -79,240 +224,976 @@ footer{background:#040a12;padding:28px 0;color:var(--muted);margin-top:20px}
  .news-grid,.blog-grid,.about{grid-template-columns:1fr}
  .hero-main h2{font-size:27px}
  .brand h1{font-size:17px}
+ .heading{font-size:23px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="wrap head">
- <div class="brand">
-  <div class="logo">उ</div>
-  <div>
-   <h1>UP DARPAN NEWS</h1>
-   <small>THE VOICE OF UTTAR PRADESH</small>
+ <div class="wrap head">
+
+  <div class="brand">
+   <div class="logo">उ</div>
+   <div>
+    <h1>UP DARPAN NEWS</h1>
+    <small>THE VOICE OF UTTAR PRADESH</small>
+   </div>
   </div>
+
+  <nav id="nav">
+   <a href="#home">होम</a>
+   <a href="#latest">ताज़ा खबरें</a>
+   <a href="#latest">उत्तर प्रदेश</a>
+   <a href="#about">हमारे बारे में</a>
+  </nav>
+
+  <div>
+   <button class="btn login" id="loginBtn"
+    onclick="openLogin()">Admin Login</button>
+
+   <button class="btn hidden" id="logoutBtn"
+    onclick="logout()">Logout</button>
+
+   <button class="btn"
+    onclick="document.getElementById('nav').classList.toggle('open')">
+    ☰
+   </button>
+  </div>
+
  </div>
- <nav id="nav">
-  <a href="#home">होम</a>
-  <a href="#latest">ताज़ा खबरें</a>
-  <a href="#up">उत्तर प्रदेश</a>
-  <a href="#blog">ब्लॉग / लेख</a>
-  <a href="#about">हमारे बारे में</a>
- </nav>
- <div>
-  <button class="btn login" onclick="openLogin()">लॉगिन</button>
-  <button class="btn" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
- </div>
-</div>
 </header>
 
-<div class="tagline">“खबरें जो आईना दिखाएं, आवाज़ जो बदलाव लाए”</div>
-<div class="breaking"><b>ब्रेकिंग न्यूज़</b> उत्तर प्रदेश और देश की हर बड़ी खबर पर हमारी नज़र</div>
+<div class="tagline">
+ “खबरें जो आईना दिखाएं, आवाज़ जो बदलाव लाए”
+</div>
+
+<div class="breaking">
+ <b>ब्रेकिंग न्यूज़</b>
+ उत्तर प्रदेश और देश की हर बड़ी खबर पर हमारी नज़र
+</div>
 
 <main class="wrap" id="home">
-<div class="hero">
- <div class="hero-main">
-  <div>
-   <span class="pill">आज की बड़ी खबर</span>
-   <h2>बदलते उत्तर प्रदेश की हर हलचल पर हमारी नज़र</h2>
-   <p>जनता की आवाज़, विकास की बातें और ज़मीनी मुद्दे।</p>
-  </div>
- </div>
- <div class="side">
-  <div class="story"><small>01 • शिक्षा</small><h3>शिक्षा और युवाओं से जुड़े मुद्दों पर विशेष कवरेज</h3></div>
-  <div class="story"><small>02 • उत्तर प्रदेश</small><h3>स्थानीय विकास और जनसमस्याओं को मिलेगी जगह</h3></div>
-  <div class="story"><small>03 • देश</small><h3>देश-दुनिया की अहम खबरों का सरल विश्लेषण</h3></div>
- </div>
-</div>
 
-<section id="latest">
- <h2 class="heading">ताज़ा खबरें</h2>
- <div class="filters">
-  <button class="filter active" onclick="filterNews('all',this)">सभी</button>
-  <button class="filter" onclick="filterNews('उत्तर प्रदेश',this)">उत्तर प्रदेश</button>
-  <button class="filter" onclick="filterNews('देश',this)">देश</button>
-  <button class="filter" onclick="filterNews('शिक्षा',this)">शिक्षा</button>
-  <button class="filter" onclick="filterNews('समाज',this)">समाज</button>
+ <div class="hero">
+
+  <div class="hero-main">
+   <div>
+    <span class="pill">आज की बड़ी खबर</span>
+    <h2>बदलते उत्तर प्रदेश की हर हलचल पर हमारी नज़र</h2>
+    <p>जनता की आवाज़, विकास की बातें और ज़मीनी मुद्दे।</p>
+   </div>
+  </div>
+
+  <div class="side">
+   <div class="story">
+    <small>01 • शिक्षा</small>
+    <h3>शिक्षा और युवाओं से जुड़े मुद्दों पर विशेष कवरेज</h3>
+   </div>
+   <div class="story">
+    <small>02 • उत्तर प्रदेश</small>
+    <h3>स्थानीय विकास और जनसमस्याओं को मिलेगी जगह</h3>
+   </div>
+   <div class="story">
+    <small>03 • देश</small>
+    <h3>देश-दुनिया की अहम खबरों का सरल विश्लेषण</h3>
+   </div>
+  </div>
+
  </div>
- <div class="news-grid" id="newsGrid">
-  <article class="news-card" data-cat="उत्तर प्रदेश">
-   <div class="news-img">🏛️</div>
-   <div class="news-body"><span class="category">उत्तर प्रदेश</span><h3>प्रदेश की स्थानीय खबरों और विकास कार्यों पर विशेष नज़र</h3><p>अपने जिले की योजनाओं और जनहित के मुद्दों की जानकारी पढ़ें।</p></div>
-  </article>
-  <article class="news-card" data-cat="शिक्षा">
-   <div class="news-img">📚</div>
-   <div class="news-body"><span class="category">शिक्षा</span><h3>युवाओं, परीक्षाओं और शिक्षा जगत से जुड़ी जानकारी</h3><p>छात्रों और अभिभावकों के लिए उपयोगी अपडेट।</p></div>
-  </article>
-  <article class="news-card" data-cat="देश">
-   <div class="news-img">🇮🇳</div>
-   <div class="news-body"><span class="category">देश</span><h3>देश की प्रमुख घटनाओं का आसान भाषा में सार</h3><p>राष्ट्रीय घटनाक्रम और नीतियों की जानकारी।</p></div>
-  </article>
-  <article class="news-card" data-cat="समाज">
-   <div class="news-img">🤝</div>
-   <div class="news-body"><span class="category">समाज</span><h3>जनता की समस्याएं और समाज से जुड़े जरूरी सवाल</h3><p>स्थानीय आवाज़ों और नागरिक मुद्दों को मंच।</p></div>
-  </article>
-  <article class="news-card" data-cat="उत्तर प्रदेश">
-   <div class="news-img">🌾</div>
-   <div class="news-body"><span class="category">उत्तर प्रदेश</span><h3>किसान, गांव और ग्रामीण अर्थव्यवस्था की बातें</h3><p>खेती और किसानों से जुड़े मुद्दों पर लेख।</p></div>
-  </article>
-  <article class="news-card" data-cat="देश">
-   <div class="news-img">💡</div>
-   <div class="news-body"><span class="category">विशेष लेख</span><h3>तकनीक और बदलते भारत की नई संभावनाएं</h3><p>डिजिटल बदलाव और नए अवसरों पर जानकारी।</p></div>
-  </article>
- </div>
- <p class="note">नोट: ऊपर दी गई खबरें डेमो सामग्री हैं। लाइव वेबसाइट पर प्रकाशित करने से पहले सत्यापित खबरें डालें।</p>
-</section>
+
+ <section id="latest">
+
+  <h2 class="heading">ताज़ा खबरें</h2>
+
+  <div class="filters">
+   <button class="filter active"
+    onclick="filterNews('all',this)">सभी</button>
+
+   <button class="filter"
+    onclick="filterNews('उत्तर प्रदेश',this)">उत्तर प्रदेश</button>
+
+   <button class="filter"
+    onclick="filterNews('देश',this)">देश</button>
+
+   <button class="filter"
+    onclick="filterNews('शिक्षा',this)">शिक्षा</button>
+
+   <button class="filter"
+    onclick="filterNews('समाज',this)">समाज</button>
+
+   <button class="filter"
+    onclick="filterNews('विचार',this)">विचार</button>
+  </div>
+
+  <div class="news-grid" id="newsGrid">
+   <p class="note">खबरें लोड हो रही हैं...</p>
+  </div>
+
+  <p class="note" id="newsStatus"></p>
+
+ </section>
 </main>
 
-<section class="blog-area" id="blog">
-<div class="wrap">
- <h2 class="heading">ब्लॉग और विचार मंच</h2>
- <div class="blog-grid">
-  <form class="form-card" id="postForm">
-   <h3>✍️ नया लेख / पोस्ट लिखें</h3>
-   <label>पोस्ट का शीर्षक</label>
-   <input id="postTitle" required maxlength="100" placeholder="अपनी पोस्ट का शीर्षक लिखें">
-   <label>श्रेणी</label>
-   <select id="postCategory">
-    <option>उत्तर प्रदेश</option><option>देश</option><option>शिक्षा</option><option>समाज</option><option>विचार</option>
-   </select>
-   <label>लेख / पोस्ट</label>
-   <textarea id="postBody" required maxlength="5000" placeholder="अपना लेख यहां लिखें..."></textarea>
-   <p class="note">डेमो संस्करण: पोस्ट इसी ब्राउज़र में सेव होगी। सभी पाठकों को दिखाने के लिए डेटाबेस जोड़ना होगा।</p>
-   <button class="btn" type="submit">पोस्ट सेव करें</button>
-  </form>
-  <div>
-   <h3>पाठकों के लेख</h3>
-   <div id="postList"><p class="note">अभी कोई पोस्ट नहीं है। आप पहली पोस्ट लिख सकते हैं।</p></div>
-  </div>
- </div>
-</div>
-</section>
+<!-- ABOUT SECTION -->
 
 <section id="about">
-<div class="wrap about">
- <div>
-  <h2 class="heading">हमारे बारे में</h2>
-  <p>UP Darpan News एक हिंदी न्यूज़ पोर्टल है, जिसका उद्देश्य उत्तर प्रदेश, देश, शिक्षा, समाज और जनहित से जुड़े मुद्दों को जिम्मेदारी के साथ पाठकों तक पहुंचाना है।</p>
+ <h2 class="heading">UP Darpan News के बारे में</h2>
+
+ <div class="about">
+  <div class="about-box">
+   <h3>हमारा उद्देश्य</h3>
+   <p>
+    UP Darpan News का उद्देश्य उत्तर प्रदेश, देश और दुनिया
+    की महत्वपूर्ण खबरों को पाठकों तक सरल और जिम्मेदार
+    पत्रकारिता के साथ पहुँचाना है।
+   </p>
+  </div>
+
+  <div class="about-box">
+   <h3>हमारी पहचान</h3>
+   <p>
+    निष्पक्ष खबरें, जनहित के मुद्दे, शिक्षा, रोजगार,
+    स्थानीय समाचार और विकास से जुड़ी जानकारी।
+   </p>
+  </div>
  </div>
- <div class="about-box">
-  <h3>हमारा संकल्प</h3>
-  <p>सत्यापित जानकारी, संतुलित भाषा, जनहित और जवाबदेही। हर खबर की पुष्टि और उचित तथ्य-जांच हमारी प्राथमिकता है।</p>
-  <a href="#blog" class="btn">अपना लेख भेजें</a>
- </div>
-</div>
 </section>
 
-<footer>
-<div class="wrap">
- <h3 style="color:white">UP DARPAN NEWS</h3>
- <p>खबरें जो आईना दिखाएं, आवाज़ जो बदलाव लाए</p>
- <p>© <span id="year"></span> UP Darpan News. सर्वाधिकार सुरक्षित।</p>
-</div>
-</footer>
+<!-- ADMIN DASHBOARD -->
+
+<section id="adminDashboard" class="hidden">
+
+ <div class="admin-top">
+  <div>
+   <h2 class="heading">Admin Dashboard</h2>
+   <p class="note">UP Darpan News — News Management Panel</p>
+  </div>
+
+  <button class="btn btn-secondary" onclick="logout()">
+   Logout
+  </button>
+ </div>
+
+ <div class="status" id="adminStatus">
+  Admin Panel तैयार है।
+ </div>
+
+ <!-- NEWS EDITOR -->
+
+ <div class="form-card">
+
+  <h3 id="formHeading">नई खबर प्रकाशित करें</h3>
+
+  <form id="newsForm">
+
+   <label for="postTitle">खबर का शीर्षक *</label>
+   <input
+    type="text"
+    id="postTitle"
+    placeholder="खबर का मुख्य शीर्षक लिखें"
+    maxlength="200"
+    required
+   >
+
+   <label for="postCategory">खबर की श्रेणी *</label>
+   <select id="postCategory" required>
+    <option value="">श्रेणी चुनें</option>
+    <option value="उत्तर प्रदेश">उत्तर प्रदेश</option>
+    <option value="देश">देश</option>
+    <option value="शिक्षा">शिक्षा</option>
+    <option value="समाज">समाज</option>
+    <option value="राजनीति">राजनीति</option>
+    <option value="रोजगार">रोजगार</option>
+    <option value="खेल">खेल</option>
+    <option value="मनोरंजन">मनोरंजन</option>
+    <option value="व्यापार">व्यापार</option>
+    <option value="विचार">विचार</option>
+   </select>
+
+   <label for="postBody">खबर का पूरा विवरण *</label>
+   <textarea
+    id="postBody"
+    placeholder="यहाँ पूरी खबर लिखें..."
+    required
+   ></textarea>
+
+   <label for="postImage">खबर की फोटो चुनें</label>
+   <input
+    type="file"
+    id="postImage"
+    accept="image/jpeg,image/png,image/webp"
+   >
+
+   <p class="note">
+    JPG, PNG या WEBP फोटो चुनें। अधिकतम 10 MB।
+   </p>
+
+   <div id="imagePreview" class="news-img hidden"
+    style="height:200px;margin-top:12px">
+    <img id="previewImage" src="" alt="Image Preview">
+   </div>
+
+   <div class="actions">
+    <button type="submit" class="btn" id="publishBtn">
+     खबर प्रकाशित करें
+    </button>
+
+    <button type="button"
+     class="btn btn-secondary hidden"
+     id="cancelEditBtn"
+     onclick="resetPostForm()">
+     Edit रद्द करें
+    </button>
+   </div>
+
+  </form>
+ </div>
+
+ <!-- PUBLISHED NEWS MANAGEMENT -->
+
+ <div class="form-card">
+  <div class="admin-top">
+   <h3>प्रकाशित खबरें प्रबंधित करें</h3>
+
+   <button class="btn btn-secondary"
+    onclick="loadAdminPosts()">
+    Refresh
+   </button>
+  </div>
+
+  <div id="adminNewsList">
+   <p class="note">खबरें लोड हो रही हैं...</p>
+  </div>
+ </div>
+
+</section>
+
+<!-- LOGIN MODAL -->
 
 <div class="modal" id="loginModal">
+
  <div class="modal-box">
-  <button class="close" onclick="closeLogin()">×</button>
-  <h2 id="modalTitle">लॉगिन करें</h2>
-  <p class="note">UP Darpan News में आपका स्वागत है</p>
-  <form id="authForm">
-   <label>ईमेल</label><input type="email" id="email" required placeholder="आपकी ईमेल आईडी">
-   <label>पासवर्ड</label><input type="password" id="password" required minlength="6" placeholder="कम से कम 6 अक्षर">
-   <button class="btn" style="width:100%;margin-top:15px" id="authButton">लॉगिन</button>
+
+  <button class="close" onclick="closeLogin()">
+   &times;
+  </button>
+
+  <h2>Admin Login</h2>
+
+  <p class="note">
+   केवल अधिकृत Admin ही Login कर सकते हैं।
+  </p>
+
+  <form id="loginForm">
+
+   <label for="adminEmail">Admin Email</label>
+   <input
+    type="email"
+    id="adminEmail"
+    placeholder="अपना Admin Email लिखें"
+    autocomplete="username"
+    required
+   >
+
+   <label for="adminPassword">Password</label>
+   <input
+    type="password"
+    id="adminPassword"
+    placeholder="अपना Password लिखें"
+    autocomplete="current-password"
+    required
+   >
+
+   <div id="loginStatus" class="status hidden"></div>
+
+   <button type="submit" class="btn"
+    id="loginSubmitBtn"
+    style="width:100%;margin-top:15px">
+    Login करें
+   </button>
+
   </form>
-  <p class="note" id="switchText">नया अकाउंट? <a href="#" onclick="toggleAuth();return false" style="color:var(--gold)">रजिस्टर करें</a></p>
-  <p class="note">यह केवल डेमो लॉगिन है। सार्वजनिक वेबसाइट के लिए सुरक्षित लॉगिन सिस्टम जोड़ना जरूरी है।</p>
+
+  <p class="note">
+   यहाँ Public Registration की सुविधा नहीं है।
+  </p>
+
  </div>
 </div>
 
-<script>
-document.getElementById('year').textContent=new Date().getFullYear();
+<!-- FOOTER -->
 
-function filterNews(category,button){
- document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- document.querySelectorAll('.news-card').forEach(card=>{
-  card.style.display=category==='all'||card.dataset.cat===category?'':'none';
+<footer>
+ <div class="wrap">
+  <h2>UP DARPAN NEWS</h2>
+
+  <p>
+   खबरें जो आईना दिखाएं, आवाज़ जो बदलाव लाए।
+  </p>
+
+  <p class="note">
+   © <span id="currentYear">2026</span>
+   UP Darpan News. All Rights Reserved.
+  </p>
+ </div>
+</footer>
+
+<!-- SUPABASE LIBRARY -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- PART 3 का JAVASCRIPT इसी जगह आएगा -->
+<script>
+
+/* =========================================
+   UP DARPAN NEWS
+   SUPABASE CONNECTION AND COMPLETE SYSTEM
+========================================= */
+
+// 1. SUPABASE CONFIGURATION
+
+const SUPABASE_URL =
+"https://ytcfcslfvhyjddbepzqw.supabase.co";
+
+const SUPABASE_ANON_KEY =
+"sb_publishable_tar0c7vHfzu-SbNt6BosxA_T18IDijU";
+
+const supabaseClient = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_ANON_KEY
+);
+
+
+// 2. GLOBAL VARIABLES
+
+let currentUser = null;
+let editingPostId = null;
+let allNews = [];
+let selectedImage = null;
+let existingImageUrl = "";
+
+
+// 3. COMMON ELEMENTS
+
+const $ = (id) => document.getElementById(id);
+
+function showMessage(id, message, isError = false) {
+ const element = $(id);
+ if (!element) return;
+
+ element.textContent = message;
+ element.style.color = isError ? "#ff7777" : "#f2bd55";
+ element.classList.remove("hidden");
+}
+
+function escapeHTML(value = "") {
+ return String(value).replace(/[&<>"']/g, char => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#039;"
+ })[char]);
+}
+
+function formatDate(date) {
+ return new Date(date).toLocaleString("hi-IN", {
+  dateStyle: "medium",
+  timeStyle: "short"
  });
 }
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
+
+// 4. LOGIN MODAL
+
+function openLogin() {
+ $("loginModal").classList.add("show");
+ $("loginStatus").classList.add("hidden");
 }
 
-function getPosts(){
- try{return JSON.parse(localStorage.getItem('updn_posts')||'[]')}
- catch(e){return []}
+function closeLogin() {
+ $("loginModal").classList.remove("show");
 }
 
-function renderPosts(){
- const posts=getPosts();
- const list=document.getElementById('postList');
- if(!posts.length){
-  list.innerHTML='<p class="note">अभी कोई पोस्ट नहीं है। आप पहली पोस्ट लिख सकते हैं।</p>';
+$("loginModal").addEventListener("click", function(event) {
+ if (event.target === this) closeLogin();
+});
+
+
+// 5. ADMIN VERIFICATION
+
+
+async function verifyAdmin(user) {
+ console.log("ADMIN CHECK - EMAIL:", user.email);
+ console.log("ADMIN CHECK - USER ID:", user.id);
+
+ const { data, error } = await supabaseClient
+  .from("admin_users")
+  .select("user_id")
+  .eq("user_id", user.id)
+  .maybeSingle();
+
+ console.log("ADMIN CHECK - DATABASE DATA:", data);
+ console.log("ADMIN CHECK - DATABASE ERROR:", error);
+
+ if (error) {
+  return false;
+ }
+
+ return !!data;
+}
+
+
+
+// 6. LOGIN FORM
+
+$("loginForm").addEventListener("submit", async function(event) {
+ event.preventDefault();
+
+ const email = $("adminEmail").value.trim();
+ const password = $("adminPassword").value;
+
+ const button = $("loginSubmitBtn");
+ button.disabled = true;
+ button.textContent = "Login हो रहा है...";
+
+ try {
+  const { data, error } = await supabaseClient.auth
+   .signInWithPassword({
+    email: email,
+    password: password
+   });
+
+  if (error) throw error;
+
+  const user = data.user;
+
+  const isAdmin = await verifyAdmin(user);
+
+  if (!isAdmin) {
+   await supabaseClient.auth.signOut();
+   throw new Error(
+    "यह अकाउंट Admin नहीं है। Supabase admin_users में जाँच करें।"
+   );
+  }
+
+  currentUser = user;
+
+  closeLogin();
+  $("loginForm").reset();
+
+  await updateAdminView();
+
+  alert("Admin Login सफल हुआ!");
+
+ } catch (error) {
+  console.error(error);
+  showMessage("loginStatus", error.message || "Login असफल हुआ।", true);
+ } finally {
+  button.disabled = false;
+  button.textContent = "Login करें";
+ }
+});
+
+
+// 7. LOGOUT
+
+async function logout() {
+ try {
+  await supabaseClient.auth.signOut();
+  currentUser = null;
+  editingPostId = null;
+
+  $("adminDashboard").classList.add("hidden");
+  $("loginBtn").classList.remove("hidden");
+  $("logoutBtn").classList.add("hidden");
+
+  resetPostForm();
+
+  alert("आप Logout हो गए हैं।");
+
+ } catch (error) {
+  alert("Logout में समस्या: " + error.message);
+ }
+}
+
+
+// 8. UPDATE ADMIN VIEW
+
+async function updateAdminView() {
+ if (!currentUser) return;
+
+ const isAdmin = await verifyAdmin(currentUser);
+
+ if (!isAdmin) {
+  await logout();
   return;
  }
- list.innerHTML=posts.slice().reverse().map(post=>`
-  <article class="post-card">
-   <span class="category">${escapeHTML(post.category)}</span>
-   <h3>${escapeHTML(post.title)}</h3>
-   <p>${escapeHTML(post.body)}</p>
-   <small class="note">${escapeHTML(post.date)}</small>
-  </article>`).join('');
+
+ $("adminDashboard").classList.remove("hidden");
+ $("loginBtn").classList.add("hidden");
+ $("logoutBtn").classList.remove("hidden");
+
+ $("adminDashboard").scrollIntoView({
+  behavior: "smooth"
+ });
+
+ await loadAdminPosts();
 }
 
-document.getElementById('postForm').addEventListener('submit',function(e){
- e.preventDefault();
- const posts=getPosts();
- posts.push({
-  title:document.getElementById('postTitle').value.trim(),
-  category:document.getElementById('postCategory').value,
-  body:document.getElementById('postBody').value.trim(),
-  date:new Date().toLocaleString('hi-IN')
+
+// 9. LOAD PUBLIC NEWS
+
+async function loadNews() {
+ const grid = $("newsGrid");
+
+ grid.innerHTML = '<p class="note">खबरें लोड हो रही हैं...</p>';
+
+ try {
+  const { data, error } = await supabaseClient
+   .from("news_posts")
+   .select("id,title,category,content,image_url,published,created_at")
+   .eq("published", true)
+   .order("created_at", { ascending: false });
+
+  if (error) throw error;
+
+  allNews = data || [];
+
+  renderNews(allNews);
+
+  $("newsStatus").textContent =
+   allNews.length + " खबरें उपलब्ध हैं।";
+
+ } catch (error) {
+  console.error(error);
+
+  grid.innerHTML =
+   '<p class="note">खबरें लोड नहीं हो सकीं। कृपया बाद में प्रयास करें।</p>';
+
+  $("newsStatus").textContent =
+   "समस्या: " + error.message;
+ }
+}
+
+
+// 10. RENDER PUBLIC NEWS
+
+function renderNews(posts) {
+ const grid = $("newsGrid");
+
+ if (!posts || posts.length === 0) {
+  grid.innerHTML =
+   '<p class="note">अभी कोई खबर प्रकाशित नहीं हुई है।</p>';
+  return;
+ }
+
+ grid.innerHTML = posts.map(post => {
+  const image = post.image_url
+   ? `<img src="${escapeHTML(post.image_url)}"
+       alt="${escapeHTML(post.title)}"
+       loading="lazy"
+       onerror="this.style.display='none'">`
+   : "📰";
+
+  return `
+   <article class="news-card">
+    <div class="news-img">${image}</div>
+
+    <div class="news-body">
+     <span class="category">
+      ${escapeHTML(post.category)}
+     </span>
+
+     <h3>${escapeHTML(post.title)}</h3>
+
+     <p>${escapeHTML(post.content)}</p>
+
+     <div class="note">
+      ${escapeHTML(formatDate(post.created_at))}
+     </div>
+    </div>
+   </article>
+  `;
+ }).join("");
+}
+
+
+// 11. NEWS CATEGORY FILTER
+
+function filterNews(category, button) {
+ document.querySelectorAll(".filter").forEach(item => {
+  item.classList.remove("active");
  });
- localStorage.setItem('updn_posts',JSON.stringify(posts));
- this.reset();
- renderPosts();
- alert('आपकी पोस्ट इस ब्राउज़र में सेव हो गई है।');
+
+ button.classList.add("active");
+
+ const filtered = category === "all"
+  ? allNews
+  : allNews.filter(post => post.category === category);
+
+ renderNews(filtered);
+}
+
+
+// 12. IMAGE PREVIEW
+
+$("postImage").addEventListener("change", function(event) {
+ const file = event.target.files[0];
+
+ selectedImage = file || null;
+
+ if (!file) {
+  $("imagePreview").classList.add("hidden");
+  return;
+ }
+
+ const allowedTypes = [
+  "image/jpeg",
+  "image/png",
+  "image/webp"
+ ];
+
+ if (!allowedTypes.includes(file.type)) {
+  alert("केवल JPG, PNG और WEBP फोटो स्वीकार हैं।");
+  this.value = "";
+  selectedImage = null;
+  $("imagePreview").classList.add("hidden");
+  return;
+ }
+
+ if (file.size > 10 * 1024 * 1024) {
+  alert("फोटो का आकार 10 MB से कम होना चाहिए।");
+  this.value = "";
+  selectedImage = null;
+  $("imagePreview").classList.add("hidden");
+  return;
+ }
+
+ const reader = new FileReader();
+
+ reader.onload = function(e) {
+  $("previewImage").src = e.target.result;
+  $("imagePreview").classList.remove("hidden");
+ };
+
+ reader.readAsDataURL(file);
 });
 
-function openLogin(){document.getElementById('loginModal').classList.add('show')}
-function closeLogin(){document.getElementById('loginModal').classList.remove('show')}
-let registerMode=false;
 
-function toggleAuth(){
- registerMode=!registerMode;
- document.getElementById('modalTitle').textContent=registerMode?'नया अकाउंट बनाएं':'लॉगिन करें';
- document.getElementById('authButton').textContent=registerMode?'रजिस्टर करें':'लॉगिन';
- document.getElementById('switchText').innerHTML=registerMode?
- 'पहले से अकाउंट है? <a href="#" onclick="toggleAuth();return false" style="color:var(--gold)">लॉगिन करें</a>':
- 'नया अकाउंट? <a href="#" onclick="toggleAuth();return false" style="color:var(--gold)">रजिस्टर करें</a>';
+// 13. UPLOAD IMAGE TO SUPABASE STORAGE
+
+async function uploadNewsImage(file) {
+ const extension = file.name.split(".").pop().toLowerCase();
+
+ const safeExtension = ["jpg", "jpeg", "png", "webp"]
+  .includes(extension) ? extension : "jpg";
+
+ const filePath =
+  Date.now() + "-" +
+  Math.random().toString(36).slice(2) +
+  "." + safeExtension;
+
+ const { data, error } = await supabaseClient
+  .storage
+  .from("news-images")
+  .upload(filePath, file, {
+   contentType: file.type,
+   upsert: false
+  });
+
+ if (error) throw error;
+
+ const { data: publicData } = supabaseClient
+  .storage
+  .from("news-images")
+  .getPublicUrl(data.path);
+
+ return publicData.publicUrl;
 }
 
-document.getElementById('authForm').addEventListener('submit',function(e){
- e.preventDefault();
- const email=document.getElementById('email').value.trim().toLowerCase();
- const password=document.getElementById('password').value;
- let users={};
- try{users=JSON.parse(localStorage.getItem('updn_demo_users')||'{}')}catch(e){}
- if(registerMode){
-  if(users[email]){alert('यह ईमेल पहले से रजिस्टर है।');return}
-  users[email]=password;
-  localStorage.setItem('updn_demo_users',JSON.stringify(users));
-  alert('डेमो अकाउंट बन गया। अब लॉगिन करें।');
-  toggleAuth();
- }else{
-  if(users[email]!==password){alert('ईमेल या पासवर्ड गलत है। पहले रजिस्टर करें।');return}
-  alert('डेमो लॉगिन सफल!');
-  closeLogin();
+
+// 14. PUBLISH OR UPDATE NEWS
+
+$("newsForm").addEventListener("submit", async function(event) {
+ event.preventDefault();
+
+ if (!currentUser) {
+  alert("पहले Admin Login करें।");
+  return;
+ }
+
+ const title = $("postTitle").value.trim();
+ const category = $("postCategory").value;
+ const content = $("postBody").value.trim();
+
+ if (!title || !category || !content) {
+  alert("कृपया सभी जरूरी जानकारी भरें।");
+  return;
+ }
+
+ const button = $("publishBtn");
+ const wasEditing = editingPostId !== null;
+
+ button.disabled = true;
+ button.textContent = wasEditing
+  ? "खबर अपडेट हो रही है..."
+  : "खबर प्रकाशित हो रही है...";
+
+ try {
+  let imageUrl = existingImageUrl;
+
+  if (selectedImage) {
+   imageUrl = await uploadNewsImage(selectedImage);
+  }
+
+  const postData = {
+   title: title,
+   category: category,
+   content: content,
+   image_url: imageUrl || null,
+   published: true
+  };
+
+  let result;
+
+  if (wasEditing) {
+   result = await supabaseClient
+    .from("news_posts")
+    .update(postData)
+    .eq("id", editingPostId);
+
+  } else {
+   postData.author_id = currentUser.id;
+
+   result = await supabaseClient
+    .from("news_posts")
+    .insert(postData);
+  }
+
+  if (result.error) throw result.error;
+
+  alert(wasEditing
+   ? "खबर सफलतापूर्वक अपडेट हो गई!"
+   : "खबर सफलतापूर्वक प्रकाशित हो गई!");
+
+  resetPostForm();
+
+  await loadNews();
+  await loadAdminPosts();
+
+ } catch (error) {
+  console.error(error);
+  alert("खबर सेव नहीं हुई: " + error.message);
+ } finally {
+  button.disabled = false;
+  button.textContent = "खबर प्रकाशित करें";
  }
 });
 
-renderPosts();
+
+// 15. LOAD ADMIN NEWS LIST
+
+async function loadAdminPosts() {
+ if (!currentUser) return;
+
+ const list = $("adminNewsList");
+
+ list.innerHTML = '<p class="note">खबरें लोड हो रही हैं...</p>';
+
+ try {
+  const { data, error } = await supabaseClient
+   .from("news_posts")
+   .select("*")
+   .order("created_at", { ascending: false });
+
+  if (error) throw error;
+
+  if (!data || data.length === 0) {
+   list.innerHTML =
+    '<p class="note">अभी कोई प्रकाशित खबर नहीं है।</p>';
+   return;
+  }
+
+  list.innerHTML = data.map(post => `
+   <div class="post-card">
+    <span class="category">
+     ${escapeHTML(post.category)}
+    </span>
+
+    <h3>${escapeHTML(post.title)}</h3>
+
+    <p>${escapeHTML(post.content)}</p>
+
+    <div class="note">
+     ${escapeHTML(formatDate(post.created_at))}
+    </div>
+
+    <div class="actions">
+     <button class="btn btn-secondary"
+      onclick="editNews(${Number(post.id)})">
+      Edit
+     </button>
+
+     <button class="btn btn-danger"
+      onclick="deleteNews(${Number(post.id)})">
+      Delete
+     </button>
+    </div>
+   </div>
+  `).join("");
+
+ } catch (error) {
+  console.error(error);
+  list.innerHTML =
+   '<p class="note">खबरें लोड नहीं हो सकीं: ' +
+   escapeHTML(error.message) + '</p>';
+ }
+}
+
+
+// 16. EDIT NEWS
+
+async function editNews(id) {
+ if (!currentUser) return;
+
+ const { data, error } = await supabaseClient
+  .from("news_posts")
+  .select("*")
+  .eq("id", id)
+  .maybeSingle();
+
+ if (error || !data) {
+  alert("खबर नहीं मिली: " + (error?.message || ""));
+  return;
+ }
+
+ editingPostId = data.id;
+
+ $("postTitle").value = data.title || "";
+ $("postCategory").value = data.category || "";
+ $("postBody").value = data.content || "";
+
+ existingImageUrl = data.image_url || "";
+ selectedImage = null;
+ $("postImage").value = "";
+
+ if (existingImageUrl) {
+  $("previewImage").src = existingImageUrl;
+  $("imagePreview").classList.remove("hidden");
+ } else {
+  $("imagePreview").classList.add("hidden");
+ }
+
+ $("formHeading").textContent = "खबर Edit करें";
+ $("publishBtn").textContent = "खबर अपडेट करें";
+ $("cancelEditBtn").classList.remove("hidden");
+
+ $("newsForm").scrollIntoView({
+  behavior: "smooth"
+ });
+}
+
+
+// 17. DELETE NEWS
+
+async function deleteNews(id) {
+ if (!currentUser) return;
+
+ const confirmed = confirm(
+  "क्या आप वाकई इस खबर को Delete करना चाहते हैं? यह कार्रवाई वापस नहीं होगी।"
+ );
+
+ if (!confirmed) return;
+
+ try {
+  const { error } = await supabaseClient
+   .from("news_posts")
+   .delete()
+   .eq("id", id);
+
+  if (error) throw error;
+
+  alert("खबर Delete हो गई।");
+
+  await loadNews();
+  await loadAdminPosts();
+
+ } catch (error) {
+  console.error(error);
+  alert("खबर Delete नहीं हुई: " + error.message);
+ }
+}
+
+
+// 18. RESET NEWS FORM
+
+function resetPostForm() {
+ editingPostId = null;
+ selectedImage = null;
+ existingImageUrl = "";
+
+ $("newsForm").reset();
+
+ $("imagePreview").classList.add("hidden");
+ $("previewImage").src = "";
+
+ $("formHeading").textContent = "नई खबर प्रकाशित करें";
+ $("publishBtn").textContent = "खबर प्रकाशित करें";
+ $("cancelEditBtn").classList.add("hidden");
+}
+
+
+// 19. CHECK EXISTING LOGIN SESSION
+
+async function checkSession() {
+ try {
+  const { data, error } =
+   await supabaseClient.auth.getSession();
+
+  if (error) throw error;
+
+  const user = data.session?.user || null;
+
+  if (user) {
+   const isAdmin = await verifyAdmin(user);
+
+   if (isAdmin) {
+    currentUser = user;
+    await updateAdminView();
+   } else {
+    await supabaseClient.auth.signOut();
+   }
+  }
+
+ } catch (error) {
+  console.error("Session error:", error);
+ }
+}
+
+
+// 20. AUTH STATE LISTENER
+
+supabaseClient.auth.onAuthStateChange(
+ (event, session) => {
+  if (event === "SIGNED_OUT") {
+   currentUser = null;
+   $("adminDashboard").classList.add("hidden");
+   $("loginBtn").classList.remove("hidden");
+   $("logoutBtn").classList.add("hidden");
+  }
+ });
+
+
+// 21. INITIALIZE WEBSITE
+
+$("currentYear").textContent = new Date().getFullYear();
+
+loadNews();
+checkSession();
+
 </script>
 </body>
 </html>
