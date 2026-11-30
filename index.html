@@ -15,6 +15,8 @@
 <meta property="og:title" content="UP Darpan News">
 <meta property="og:description" content="खबरें जो आईना दिखाएं, आवाज़ जो बदलाव लाए">
 <meta property="og:type" content="website">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1002,6 +1004,8 @@ img{
       <a href="#" class="active">⌂ होम</a>
       <a href="#latestNews">ताजा खबरें</a>
       <a href="#trendingNews">ट्रेंडिंग</a>
+      <a href="#reporterVerify">प्रेस ID सत्यापन</a>
+      <a href="#citizenSubmit">खबर भेजें</a>
       <a href="#aboutSection">हमारे बारे में</a>
       <a href="#contactSection">संपर्क करें</a>
     </div>
@@ -1146,9 +1150,55 @@ img{
 </section>
 </main>
 
-<!-- PART 2 यहां से आगे जोड़ा जाएगा -->
-</body>
-</html>
+<!-- PART 2 integrated into the single document -->
+
+
+<!-- REPORTER ID VERIFICATION -->
+<section class="section addon-section" id="reporterVerify">
+  <div class="container">
+    <div class="section-heading"><h2>🪪 प्रेस ID सत्यापन</h2><span class="muted">Official Reporter Verification</span></div>
+    <div class="addon-card verify-layout">
+      <div>
+        <h3>पत्रकार की पहचान जांचें</h3>
+        <p class="muted">प्रेस ID कार्ड पर दिए गए ID नंबर को दर्ज करें या QR कोड स्कैन करें। सत्यापन का परिणाम सीधे आधिकारिक रिकॉर्ड से आएगा।</p>
+        <form id="verifyReporterForm" class="addon-form">
+          <label for="verifyReporterCode">प्रेस ID नंबर</label>
+          <div class="inline-form"><input id="verifyReporterCode" maxlength="40" placeholder="जैसे UPDN-2026-00001" required><button class="primary-btn" type="submit">सत्यापित करें</button></div>
+        </form>
+        <div id="reporterVerifyResult" class="verify-result" aria-live="polite">सत्यापन के लिए ID नंबर दर्ज करें।</div>
+      </div>
+      <div class="scan-panel">
+        <h3>📷 QR कोड स्कैन करें</h3>
+        <div id="reporterQrScanner"></div>
+        <button type="button" class="outline-btn" id="startReporterScan">कैमरा शुरू करें</button>
+        <button type="button" class="outline-btn" id="stopReporterScan" hidden>कैमरा बंद करें</button>
+        <p class="muted tiny-note">कैमरा अनुमति आवश्यक है। यह सुविधा HTTPS वेबसाइट पर बेहतर काम करती है।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLIC CITIZEN NEWS SUBMISSION -->
+<section class="section addon-section" id="citizenSubmit">
+  <div class="container">
+    <div class="section-heading"><h2>📨 अपनी खबर भेजें</h2><span class="muted">Citizen News Desk</span></div>
+    <div class="addon-card">
+      <p class="muted">स्थानीय समस्या, जनहित की खबर या घटना की जानकारी संपादकीय टीम तक भेजें। खबर जांच के बाद ही प्रकाशित की जाएगी।</p>
+      <form id="citizenNewsForm" class="addon-form">
+        <div class="addon-grid">
+          <div><label for="citizenName">आपका नाम *</label><input id="citizenName" maxlength="100" required></div>
+          <div><label for="citizenPhone">मोबाइल नंबर *</label><input id="citizenPhone" inputmode="tel" maxlength="15" required></div>
+          <div><label for="citizenDistrict">जिला / क्षेत्र *</label><input id="citizenDistrict" maxlength="100" placeholder="जैसे कौशाम्बी, मंझनपुर" required></div>
+          <div><label for="citizenHeadline">खबर का शीर्षक *</label><input id="citizenHeadline" maxlength="220" required></div>
+        </div>
+        <label for="citizenDetails">खबर का विवरण *</label><textarea id="citizenDetails" rows="5" maxlength="8000" required></textarea>
+        <label for="citizenImageUrl">फोटो का URL (यदि उपलब्ध हो)</label><input id="citizenImageUrl" type="url" placeholder="https://...">
+        <button class="primary-btn" type="submit" id="citizenSubmitBtn">खबर संपादकीय टीम को भेजें</button>
+        <p id="citizenSubmitStatus" class="form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
 
 <!-- ABOUT US SECTION -->
 
@@ -1612,9 +1662,7 @@ img{
   </div>
 </section>
 
-<!-- PART 3 यहां से आगे जोड़ा जाएगा -->
-</body>
-</html>
+<!-- PART 3 integrated into the single document -->
 
 <!-- NEWS READING MODAL -->
 
@@ -2458,6 +2506,30 @@ img{
 
       </div>
 
+    </div>
+
+    <!-- REPORTER / PRESS ID MANAGEMENT -->
+    <div class="admin-manage-card addon-admin-card" id="reporterManagement">
+      <div class="admin-card-heading"><div><h3>🪪 पत्रकार एवं प्रेस ID प्रबंधन</h3><p>पत्रकार जोड़ें, डिजिटल ID जारी करें और कार्ड प्रिंट करें।</p></div><button type="button" class="outline-btn" id="refreshReportersBtn">↻ सूची अपडेट</button></div>
+      <form id="reporterForm" class="addon-form">
+        <div class="addon-grid">
+          <div><label for="reporterName">पत्रकार का पूरा नाम *</label><input id="reporterName" maxlength="120" required></div>
+          <div><label for="reporterPhone">मोबाइल नंबर *</label><input id="reporterPhone" maxlength="15" inputmode="tel" required></div>
+          <div><label for="reporterDesignation">पद / पदनाम *</label><select id="reporterDesignation" required><option value="">पद चुनें</option><option>जिला संवाददाता</option><option>तहसील संवाददाता</option><option>ब्लॉक संवाददाता</option><option>संवाददाता</option><option>कैमरापर्सन</option><option>संपादकीय प्रतिनिधि</option></select></div>
+          <div><label for="reporterDistrict">जिला / कार्यक्षेत्र *</label><input id="reporterDistrict" value="कौशाम्बी" maxlength="100" required></div>
+          <div><label for="reporterPhotoFile">पत्रकार की फोटो अपलोड करें</label><input id="reporterPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="muted">JPG, PNG या WEBP फोटो चुनें (अधिकतम 5 MB)।</small><div id="reporterPhotoPreview" class="tiny-note"></div></div><div><label for="reporterPhoto">फोटो URL (वैकल्पिक)</label><input id="reporterPhoto" type="url" placeholder="https://..."></div>
+          <div><label for="reporterValidUntil">वैधता की अंतिम तारीख *</label><input id="reporterValidUntil" type="date" required></div>
+        </div>
+        <button type="submit" class="primary-btn" id="issueReporterBtn">पत्रकार जोड़ें और ID जारी करें</button>
+        <p id="reporterAdminStatus" class="form-status" aria-live="polite"></p>
+      </form>
+      <div id="reporterAdminList" class="addon-list"><p class="muted">पत्रकारों की सूची लॉगिन के बाद लोड होगी।</p></div>
+    </div>
+
+    <!-- CITIZEN SUBMISSIONS REVIEW -->
+    <div class="admin-manage-card addon-admin-card" id="citizenReview">
+      <div class="admin-card-heading"><div><h3>📨 नागरिकों से प्राप्त खबरें</h3><p>प्राप्त सुझावों की समीक्षा करें; स्वतः प्रकाशित नहीं होंगी।</p></div><button type="button" class="outline-btn" id="refreshCitizenBtn">↻ Refresh</button></div>
+      <div id="citizenAdminList" class="addon-list"><p class="muted">प्राप्त खबरें लॉगिन के बाद दिखाई देंगी।</p></div>
     </div>
 
   </div>
@@ -3498,6 +3570,107 @@ img{
 </style>
 
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+
+<style>
+.addon-section{padding-top:38px;padding-bottom:38px}
+.addon-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.verify-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:25px}
+.addon-card h3{font-size:19px;margin-bottom:10px}
+.addon-form{margin-top:18px;display:grid;gap:12px}
+.addon-form label{display:block;font-size:13px;font-weight:800;margin-bottom:5px}
+.addon-form input,.addon-form textarea,.addon-form select{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--white);outline:none}
+.addon-form input:focus,.addon-form textarea:focus,.addon-form select:focus{border-color:var(--red)}
+.inline-form{display:flex;gap:8px}.inline-form input{flex:1;min-width:0}
+.addon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.verify-result{margin-top:15px;padding:14px;border:1px solid var(--border);border-radius:9px;background:var(--card2);font-size:14px;overflow-wrap:anywhere}
+.verify-result.success{border-color:#27ae70;background:#eaf8f0}.verify-result.danger{border-color:#d92332;background:#fff0f1}
+.scan-panel{border:1px dashed var(--border);border-radius:12px;padding:16px;text-align:center;min-width:0}
+#reporterQrScanner{max-width:100%;margin:10px auto;overflow:hidden}#reporterQrScanner video{max-width:100%}
+.tiny-note{font-size:11px;margin-top:8px}.form-status{font-size:13px;color:var(--red);font-weight:700;min-height:20px}
+.addon-admin-card{margin-top:24px}.addon-list{margin-top:18px;display:grid;gap:10px}
+.addon-list-item{border:1px solid var(--border);border-radius:10px;padding:13px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--card)}
+.addon-list-item strong{display:block}.addon-list-item small{display:block;color:var(--muted)}
+.addon-actions{display:flex;gap:7px;flex-wrap:wrap}.addon-actions button{border:1px solid var(--border);border-radius:7px;padding:7px 10px;background:var(--card2);color:var(--white);font-weight:700}
+
+/* =========================================
+   UP DARPAN NEWS - PRESS ID CARD + PRINT FIX
+========================================= */
+@page { size: 54mm 86mm; margin: 0; }
+
+#pressIdPrintArea { display:none; }
+.id-card-print, .id-card-print * { box-sizing:border-box; }
+.id-card-print {
+  width:54mm; height:86mm; min-height:86mm; max-height:86mm;
+  position:relative; overflow:hidden; margin:0 auto; padding:0;
+  background:#fff; color:#101d35; border:0.4mm solid #d5deea;
+  font-family:Arial,"Noto Sans Devanagari",sans-serif;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.id-card-print .id-header {
+  height:17mm; background:linear-gradient(135deg,#07518a,#00152f 70%,#001027);
+  color:#fff; text-align:center; padding:1.5mm 1mm 0;
+}
+.id-card-print .id-header h2 { margin:0; font-size:13pt; line-height:1.05; font-weight:900; }
+.id-card-print .id-header strong { display:block; margin-top:.5mm; font-size:18pt; line-height:1; }
+.id-card-print .id-header small { display:block; margin-top:.5mm; font-size:6.5pt; line-height:1.1; }
+.id-card-print .id-press-band {
+  height:11mm; padding:1mm 1mm 0; text-align:center; color:#fff;
+  background:linear-gradient(120deg,#a80000,#ef1717,#a80000);
+  border-bottom:.7mm solid #e5b94f;
+}
+.id-card-print .id-press-band b { display:block; font-size:19pt; line-height:1; letter-spacing:1px; }
+.id-card-print .id-press-band span { display:block; font-size:5.8pt; line-height:1.2; font-weight:800; }
+.id-card-print .id-person {
+  height:34mm; display:flex; align-items:flex-start; gap:2mm;
+  padding:2.5mm 2mm 0; overflow:hidden;
+}
+.id-card-print .id-photo {
+  display:block; flex:0 0 20mm; width:20mm; height:27mm;
+  object-fit:cover; object-position:center; border:.6mm solid #10284b;
+  border-radius:1.5mm; margin:0; background:#eef2f7; color:#17243b;
+}
+.id-card-print .id-person-details { flex:1 1 auto; min-width:0; padding-top:0; }
+.id-card-print .id-person-details div {
+  display:flex; align-items:flex-start; gap:.7mm; padding:.85mm 0;
+  border-bottom:.2mm solid #d9dce3; font-size:6.4pt; line-height:1.2;
+  overflow-wrap:anywhere; word-break:break-word;
+}
+.id-card-print .id-person-details b { flex:0 0 auto; color:#c90000; white-space:nowrap; }
+.id-card-print .id-person-details span { min-width:0; overflow-wrap:anywhere; }
+.id-card-print .id-bottom {
+  height:18mm; display:flex; align-items:center; justify-content:space-between;
+  padding:0 3mm; gap:2mm; overflow:hidden;
+}
+.id-card-print .id-qr {
+  flex:0 0 16mm; width:16mm; height:16mm; display:grid; place-items:center;
+  background:#fff; border:.5mm solid #c90000; border-radius:1mm; padding:.5mm;
+}
+.id-card-print .id-qr img, .id-card-print .id-qr canvas {
+  display:block; width:100% !important; height:100% !important; object-fit:contain;
+}
+.id-card-print .id-sign { flex:1; text-align:center; font-size:6.3pt; font-weight:800; line-height:1.3; }
+.id-card-print .id-sign .signature { font-family:cursive; font-size:15pt; color:#071d50; line-height:1.1; }
+.id-card-print .id-footer {
+  position:absolute; left:0; bottom:0; width:100%; height:6mm; padding:1.5mm .5mm 0;
+  background:#00152f; color:#fff; text-align:center; font-size:6.2pt;
+  line-height:1.2; font-weight:800; letter-spacing:.1px;
+}
+@media print {
+  html, body { width:54mm !important; height:86mm !important; min-width:54mm !important;
+    margin:0 !important; padding:0 !important; overflow:hidden !important; background:#fff !important; }
+  body * { visibility:hidden !important; }
+  #pressIdPrintArea, #pressIdPrintArea * { visibility:visible !important; }
+  #pressIdPrintArea { display:block !important; position:fixed !important; left:0 !important; top:0 !important;
+    width:54mm !important; height:86mm !important; margin:0 !important; padding:0 !important; background:#fff !important; }
+  .id-card-print { width:54mm !important; height:86mm !important; min-height:86mm !important;
+    max-height:86mm !important; margin:0 !important; border:0 !important; border-radius:0 !important;
+    box-shadow:none !important; break-inside:avoid !important; page-break-inside:avoid !important; }
+}
+</style>
+
 <!-- BASIC WEBSITE JAVASCRIPT -->
 
 <script>
@@ -4477,57 +4650,7 @@ if (publicNewsGrid) {
 
 }
 
-/* =====================================
-   TRENDING NEWS
-===================================== */
-
-function renderTrendingNews(newsList) {
-
-    const trendingContainer =
-        getElement("trendingNews") ||
-        getElement("trendingList");
-
-    if (!trendingContainer) return;
-
-    const trending = newsList.slice(0, 5);
-
-    trendingContainer.innerHTML = trending.map((news, index) => {
-
-        return `
-            <div class="trending-item"
-                 data-trending-id="${Number(news.id)}">
-
-                <span>${index + 1}</span>
-
-                <strong>${escapeHTML(news.title || "")}</strong>
-
-            </div>
-        `;
-
-    }).join("");
-
-    trendingContainer.addEventListener("click", function(e) {
-
-        const item = e.target.closest("[data-trending-id]");
-
-        if (!item) return;
-
-        const news = allNewsData.find(
-            n => Number(n.id) === Number(item.dataset.trendingId)
-        );
-
-        if (news) {
-            openNewsReader({
-                title: news.title,
-                category: news.category,
-                created_at: news.created_at,
-                image_url: news.image_url,
-                content: news.content
-            });
-        }
-
-    }, { once: true });
-}
+/* Trending rendering is defined once in the final fixes block. */
 
 /* =====================================
    NEWS PAGINATION
@@ -5194,8 +5317,6 @@ document.addEventListener("DOMContentLoaded", function() {
     checkSession();
 });
 
-checkSession();
-
 </script>
 
 <!-- PART 7 यहां से आगे जोड़ा जाएगा -->
@@ -5645,6 +5766,303 @@ window.deleteNews = deleteNews;
 })();
 
 console.log("UP DARPAN NEWS WEBSITE READY");
+
+
+
+/* =========================================================
+   UP DARPAN NEWS - REPORTER ID, QR VERIFICATION & CITIZEN DESK
+   Requires the companion SQL setup file before these modules work.
+========================================================= */
+let reporterQrScannerInstance = null;
+let lastIssuedReporter = null;
+
+function makeReporterCode(){
+  const year = new Date().getFullYear();
+  const tail = String(Date.now()).slice(-8);
+  return `UPDN-${year}-${tail}`;
+}
+function reporterVerifyUrl(code){
+  return `${location.origin}${location.pathname}#verify=${encodeURIComponent(code)}`;
+}
+function setAddonStatus(id,message){const el=getElement(id);if(el)el.textContent=message;}
+
+async function verifyReporterCode(code){
+  const clean=String(code||'').trim().toUpperCase();
+  const result=getElement('reporterVerifyResult');
+  if(!clean){if(result)result.textContent='कृपया प्रेस ID नंबर दर्ज करें।';return;}
+  if(result){result.className='verify-result';result.textContent='रिकॉर्ड जांचा जा रहा है...';}
+  try{
+    const {data,error}=await supabaseClient.rpc('verify_reporter',{p_code:clean});
+    if(error)throw error;
+    const row=Array.isArray(data)?data[0]:data;
+    if(!row){if(result){result.className='verify-result danger';result.textContent='यह ID रिकॉर्ड में नहीं मिली। इसे UP Darpan News की मान्य ID न मानें।';}return;}
+    const valid=!!row.is_valid;
+    const photo=safeNewsUrl(row.photo_url);
+    if(result){result.className='verify-result '+(valid?'success':'danger');result.innerHTML=`<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${photo?`<img src="${escapeHTML(photo)}" alt="पत्रकार" style="width:76px;height:86px;object-fit:cover;border-radius:8px">`:''}<div><strong style="font-size:17px">${escapeHTML(row.full_name||'')}</strong><div>${escapeHTML(row.designation||'पत्रकार')} · ${escapeHTML(row.district||'')}</div><div><b>ID:</b> ${escapeHTML(row.reporter_code||clean)}</div><div><b>स्थिति:</b> ${valid?'वैध / सक्रिय':'अमान्य / निष्क्रिय'}</div><div><b>वैधता:</b> ${escapeHTML(row.valid_until||'उल्लेखित नहीं')}</div></div></div><p style="margin-top:10px;font-weight:800">${valid?'यह ID UP Darpan News के रिकॉर्ड में सक्रिय है।':'यह ID वर्तमान में वैध नहीं है। कृपया कार्यालय से पुष्टि करें।'}</p>`;}
+  }catch(err){console.error('REPORTER VERIFY:',err);if(result){result.className='verify-result danger';result.textContent='सत्यापन सेवा उपलब्ध नहीं है। SQL सेटअप लागू करें और इंटरनेट कनेक्शन जांचें।';}}
+}
+
+const verifyForm=getElement('verifyReporterForm');
+if(verifyForm)verifyForm.addEventListener('submit',e=>{e.preventDefault();verifyReporterCode(getElement('verifyReporterCode').value);});
+
+async function startReporterScanner(){
+  if(!window.Html5Qrcode){alert('QR scanner library लोड नहीं हुई। इंटरनेट कनेक्शन जांचें।');return;}
+  try{
+    if(!reporterQrScannerInstance)reporterQrScannerInstance=new Html5Qrcode('reporterQrScanner');
+    await reporterQrScannerInstance.start({facingMode:'environment'},{fps:10,qrbox:{width:220,height:220}},decoded=>{
+      let code=decoded;
+      try{const u=new URL(decoded);const m=u.hash.match(/verify=([^&]+)/);if(m)code=decodeURIComponent(m[1]);}catch(_){ }
+      if(code.includes('verify='))code=decodeURIComponent(code.split('verify=')[1].split('&')[0]);
+      getElement('verifyReporterCode').value=code;
+      verifyReporterCode(code);
+      stopReporterScanner();
+    },()=>{});
+    getElement('startReporterScan').hidden=true;getElement('stopReporterScan').hidden=false;
+  }catch(err){alert('कैमरा शुरू नहीं हो पाया। ब्राउज़र में Camera permission दें और HTTPS पर वेबसाइट खोलें।');console.error(err);}
+}
+async function stopReporterScanner(){if(reporterQrScannerInstance){try{if(reporterQrScannerInstance.isScanning)await reporterQrScannerInstance.stop();}catch(_){} }if(getElement('startReporterScan'))getElement('startReporterScan').hidden=false;if(getElement('stopReporterScan'))getElement('stopReporterScan').hidden=true;}
+getElement('startReporterScan')?.addEventListener('click',startReporterScanner);
+getElement('stopReporterScan')?.addEventListener('click',stopReporterScanner);
+
+
+function renderReporterCard(row) {
+
+  const area = document.createElement("div");
+  area.id = "pressIdPrintArea";
+  area.style.display = "none";
+
+  const photo = safeNewsUrl(row.photo_url);
+
+  const validDate = row.valid_until
+    ? new Date(row.valid_until).toLocaleDateString("hi-IN", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      })
+    : "कार्यालय से पुष्टि करें";
+
+  area.innerHTML = `
+    <div class="id-card-print">
+
+      <div class="id-header">
+        <h2>UP DARPAN</h2>
+        <strong>NEWS</strong>
+        <small>सही खबर • सटीक खबर</small>
+      </div>
+
+      <div class="id-press-band">
+        <b>PRESS</b>
+        <span>OFFICIAL PRESS IDENTITY CARD</span>
+      </div>
+
+      <div class="id-person">
+
+        ${
+          photo
+          ? `<img class="id-photo"
+                 src="${escapeHTML(photo)}"
+                 alt="पत्रकार फोटो">`
+          : `<div class="id-photo"
+                 style="display:grid;place-items:center">
+                 PHOTO
+             </div>`
+        }
+
+        <div class="id-person-details">
+
+          <div>
+            <b>नाम :</b>
+            <span>${escapeHTML(row.full_name)}</span>
+          </div>
+
+          <div>
+            <b>मोबाइल :</b>
+            <span>${escapeHTML(row.phone || "-")}</span>
+          </div>
+
+          <div>
+            <b>पद :</b>
+            <span>${escapeHTML(row.designation || "-")}</span>
+          </div>
+
+          <div>
+            <b>क्षेत्र :</b>
+            <span>${escapeHTML(row.district || "-")}</span>
+          </div>
+
+          <div>
+            <b>ID नंबर :</b>
+            <span>${escapeHTML(row.reporter_code)}</span>
+          </div>
+
+          <div>
+            <b>वैधता :</b>
+            <span>${escapeHTML(validDate)}</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="id-bottom">
+
+        <div class="id-qr" id="issuedReporterQr"></div>
+
+        <div class="id-sign">
+          <div class="signature">__________</div>
+          अधिकृत हस्ताक्षर
+          <br>
+          UP Darpan News
+        </div>
+
+      </div>
+
+      <div class="id-footer">
+        QR SCAN TO VERIFY OFFICIAL ID
+      </div>
+
+    </div>
+  `;
+
+  document.body.appendChild(area);
+
+  const qrBox = area.querySelector("#issuedReporterQr");
+
+  if (window.QRCode) {
+    new QRCode(qrBox, {
+      text: reporterVerifyUrl(row.reporter_code),
+      width: 180,
+      height: 180,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+
+  return area;
+}
+function printReporterCard(row){
+  document.getElementById('pressIdPrintArea')?.remove();
+  const area = renderReporterCard(row);
+  area.style.display = 'block';
+  const cleanup = () => {
+    area.remove();
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup, { once:true });
+  // QR canvas ko render hone ka samay dene ke baad print dialog kholen.
+  setTimeout(() => {
+    window.print();
+    // Kuch browsers afterprint event nahi bhejte; fallback cleanup.
+    setTimeout(cleanup, 5000);
+  }, 700);
+}
+
+async function loadReporters(){
+  if(!currentAdminUser)return;
+  const list=getElement('reporterAdminList');if(!list)return;
+  list.innerHTML='<p class="muted">पत्रकार रिकॉर्ड लोड हो रहे हैं...</p>';
+  const {data,error}=await supabaseClient.from('reporter_cards').select('id,reporter_code,full_name,phone,designation,district,photo_url,status,valid_until,issued_at').order('issued_at',{ascending:false});
+  if(error){console.error(error);list.innerHTML='<p>पत्रकार सूची लोड नहीं हुई। SQL सेटअप और RLS जांचें।</p>';return;}
+  if(!data?.length){list.innerHTML='<p class="muted">अभी कोई पत्रकार पंजीकृत नहीं है।</p>';return;}
+  list.innerHTML=data.map(r=>`<div class="addon-list-item"><div><strong>${escapeHTML(r.full_name)}</strong><small>${escapeHTML(r.reporter_code)} · ${escapeHTML(r.designation)} · ${escapeHTML(r.district)}</small><small>स्थिति: ${escapeHTML(r.status)} · वैधता: ${escapeHTML(r.valid_until||'')}</small></div><div class="addon-actions"><button type="button" data-reporter-print="${r.id}">ID प्रिंट</button><button type="button" data-reporter-toggle="${r.id}" data-next-status="${r.status==='active'?'suspended':'active'}">${r.status==='active'?'निलंबित करें':'फिर सक्रिय करें'}</button></div></div>`).join('');
+  window._reporterRows=data;
+}
+getElement('refreshReportersBtn')?.addEventListener('click',loadReporters);
+getElement('reporterAdminList')?.addEventListener('click',async e=>{
+ const printBtn=e.target.closest('[data-reporter-print]');const toggleBtn=e.target.closest('[data-reporter-toggle]');
+ if(printBtn){const r=(window._reporterRows||[]).find(x=>String(x.id)===printBtn.dataset.reporterPrint);if(r)printReporterCard(r);return;}
+ if(toggleBtn){const {error}=await supabaseClient.from('reporter_cards').update({status:toggleBtn.dataset.nextStatus}).eq('id',toggleBtn.dataset.reporterToggle);if(error){alert('स्थिति अपडेट नहीं हुई: '+error.message);return;}await loadReporters();}
+});
+getElement('reporterPhotoFile')?.addEventListener('change', e => {
+  const file = e.target.files?.[0];
+  const preview = getElement('reporterPhotoPreview');
+  if (!preview) return;
+  if (!file) { preview.textContent = ''; return; }
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+    e.target.value = '';
+    preview.textContent = 'कृपया JPG, PNG या WEBP फोटो चुनें।';
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    e.target.value = '';
+    preview.textContent = 'फोटो 5 MB से छोटी होनी चाहिए।';
+    return;
+  }
+  preview.textContent = 'चुनी गई फोटो: ' + file.name;
+});
+
+getElement('reporterForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!currentAdminUser){alert('पहले Admin Login करें।');return;}
+  const button=getElement('issueReporterBtn');
+  const photoFile=getElement('reporterPhotoFile')?.files?.[0] || null;
+  button.disabled=true;
+  setAddonStatus('reporterAdminStatus','ID जारी की जा रही है...');
+  try {
+    let photoUrl = getElement('reporterPhoto').value.trim() || null;
+    if (photoFile) {
+      if (!['image/jpeg','image/png','image/webp'].includes(photoFile.type)) throw new Error('JPG, PNG या WEBP फोटो चुनें।');
+      if (photoFile.size > 5 * 1024 * 1024) throw new Error('फोटो 5 MB से छोटी होनी चाहिए।');
+      setAddonStatus('reporterAdminStatus','फोटो अपलोड हो रही है...');
+      photoUrl = await uploadNewsImage(photoFile);
+    }
+    const row={
+      reporter_code:makeReporterCode(),
+      full_name:getElement('reporterName').value.trim(),
+      phone:getElement('reporterPhone').value.trim(),
+      designation:getElement('reporterDesignation').value,
+      district:getElement('reporterDistrict').value.trim(),
+      photo_url:photoUrl,
+      valid_until:getElement('reporterValidUntil').value,
+      status:'active',
+      created_by:currentAdminUser.id
+    };
+    setAddonStatus('reporterAdminStatus','पत्रकार रिकॉर्ड सेव किया जा रहा है...');
+    const {data,error}=await supabaseClient.from('reporter_cards').insert(row).select().single();
+    if(error) throw error;
+    setAddonStatus('reporterAdminStatus','पत्रकार रिकॉर्ड और प्रेस ID सफलतापूर्वक जारी हुई: '+data.reporter_code);
+    e.target.reset();
+    getElement('reporterDistrict').value='कौशाम्बी';
+    if(getElement('reporterPhotoPreview')) getElement('reporterPhotoPreview').textContent='';
+    await loadReporters();
+    printReporterCard(data);
+  } catch(err) {
+    console.error(err);
+    setAddonStatus('reporterAdminStatus','ID जारी नहीं हुई: '+(err.message||'डेटाबेस सेटअप जांचें।'));
+  } finally {
+    button.disabled=false;
+  }
+});
+
+getElement('citizenNewsForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();const btn=getElement('citizenSubmitBtn');btn.disabled=true;setAddonStatus('citizenSubmitStatus','आपकी खबर भेजी जा रही है...');
+ const row={sender_name:getElement('citizenName').value.trim(),sender_phone:getElement('citizenPhone').value.trim(),district:getElement('citizenDistrict').value.trim(),headline:getElement('citizenHeadline').value.trim(),details:getElement('citizenDetails').value.trim(),image_url:getElement('citizenImageUrl').value.trim()||null};
+ try{const {error}=await supabaseClient.from('citizen_submissions').insert(row);if(error)throw error;e.target.reset();setAddonStatus('citizenSubmitStatus','आपकी खबर प्राप्त हो गई है। संपादकीय टीम जांच के बाद आपसे संपर्क कर सकती है।');}catch(err){console.error(err);setAddonStatus('citizenSubmitStatus','खबर भेजी नहीं जा सकी। डेटाबेस SQL सेटअप जांचें।');}finally{btn.disabled=false;}
+});
+
+async function loadCitizenSubmissions(){
+ if(!currentAdminUser)return;const list=getElement('citizenAdminList');if(!list)return;
+ const {data,error}=await supabaseClient.from('citizen_submissions').select('id,sender_name,sender_phone,district,headline,details,image_url,status,created_at').order('created_at',{ascending:false}).limit(100);
+ if(error){list.innerHTML='<p>नागरिक खबरें लोड नहीं हुईं। SQL सेटअप जांचें।</p>';console.error(error);return;}
+ if(!data?.length){list.innerHTML='<p class="muted">अभी कोई खबर प्राप्त नहीं हुई।</p>';return;}
+ list.innerHTML=data.map(r=>`<div class="addon-list-item"><div><strong>${escapeHTML(r.headline)}</strong><small>${escapeHTML(r.sender_name)} · ${escapeHTML(r.sender_phone)} · ${escapeHTML(r.district)}</small><small>${escapeHTML((r.details||'').slice(0,220))}</small><small>स्थिति: ${escapeHTML(r.status)} · ${new Date(r.created_at).toLocaleString('hi-IN')}</small></div><div class="addon-actions"><button type="button" data-citizen-status="${r.id}" data-status="reviewed">Reviewed</button><button type="button" data-citizen-status="${r.id}" data-status="rejected">Reject</button></div></div>`).join('');
+ window._citizenRows=data;
+}
+getElement('refreshCitizenBtn')?.addEventListener('click',loadCitizenSubmissions);
+getElement('citizenAdminList')?.addEventListener('click',async e=>{const b=e.target.closest('[data-citizen-status]');if(!b)return;const {error}=await supabaseClient.from('citizen_submissions').update({status:b.dataset.status}).eq('id',b.dataset.citizenStatus);if(error){alert('स्थिति अपडेट नहीं हुई: '+error.message);return;}loadCitizenSubmissions();});
+
+// Extend existing admin verification workflow without changing news-table schema.
+const _originalVerifyAdmin = window.verifyAdmin;
+// load lists whenever the existing admin successfully enters dashboard.
+const _adminObserver = new MutationObserver(()=>{if(currentAdminUser && getElement('adminDashboard')?.style.display!=='none'){loadReporters();loadCitizenSubmissions();_adminObserver.disconnect();}});
+if(getElement('adminDashboard'))_adminObserver.observe(getElement('adminDashboard'),{attributes:true,attributeFilter:['style']});
+
+// Support direct QR links, e.g. https://site/#verify=UPDN-2026-00001
+if(location.hash.startsWith('#verify=')){
+ const code=decodeURIComponent(location.hash.slice(8));
+ if(getElement('verifyReporterCode'))getElement('verifyReporterCode').value=code;
+ verifyReporterCode(code);
+}
 
 </script>
 
