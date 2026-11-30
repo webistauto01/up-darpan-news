@@ -3671,6 +3671,62 @@ img{
 }
 </style>
 
+<style id="mobile-fix-press-verify-citizen">
+/* Mobile layout fixes: Press ID verification + citizen news submission */
+.addon-section { min-width: 0; }
+.addon-section .container,
+.addon-card,
+.verify-layout,
+.verify-layout > div,
+.scan-panel,
+#citizenSubmit .addon-card,
+#citizenNewsForm { min-width: 0; }
+.addon-form input,
+.addon-form textarea,
+.addon-form select { min-width: 0; max-width: 100%; }
+#reporterQrScanner { width: 100%; max-width: 100%; }
+#reporterQrScanner video,
+#reporterQrScanner canvas { max-width: 100% !important; height: auto !important; }
+
+@media (max-width: 760px) {
+  #reporterVerify .verify-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #reporterVerify .addon-card,
+  #citizenSubmit .addon-card { padding: 18px; }
+  #reporterVerify .inline-form { display: flex; flex-direction: column; width: 100%; }
+  #reporterVerify .inline-form input,
+  #reporterVerify .inline-form button { width: 100%; max-width: 100%; }
+  #reporterVerify .scan-panel { width: 100%; padding: 14px; }
+  #reporterVerify #startReporterScan,
+  #reporterVerify #stopReporterScan { width: 100%; margin-top: 8px; }
+  #citizenSubmit .addon-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #citizenSubmit #citizenSubmitBtn { width: 100%; white-space: normal; }
+  #citizenSubmit .addon-form { gap: 10px; }
+  #citizenSubmit .addon-form input,
+  #citizenSubmit .addon-form textarea { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  #reporterVerify.addon-section,
+  #citizenSubmit.addon-section { padding-top: 25px; padding-bottom: 25px; }
+  #reporterVerify .section-heading,
+  #citizenSubmit .section-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
+  #reporterVerify .section-heading h2,
+  #citizenSubmit .section-heading h2 { font-size: 20px; }
+  #reporterVerify .addon-card,
+  #citizenSubmit .addon-card { padding: 14px; border-radius: 11px; }
+  #reporterVerify .addon-card h3,
+  #citizenSubmit .addon-card h3 { font-size: 17px; }
+  #reporterVerify .addon-card p,
+  #citizenSubmit .addon-card p { overflow-wrap: anywhere; }
+  #reporterVerify .verify-result { padding: 11px; font-size: 13px; }
+  #reporterVerify .scan-panel { padding: 11px; }
+  #reporterVerify #reporterQrScanner { min-height: 0; }
+  #citizenSubmit label { font-size: 12px; }
+  #citizenSubmit .addon-form input,
+  #citizenSubmit .addon-form textarea { padding: 12px; font-size: 16px; }
+}
+</style>
+
 <!-- BASIC WEBSITE JAVASCRIPT -->
 
 <script>
