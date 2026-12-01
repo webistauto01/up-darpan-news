@@ -1161,19 +1161,12 @@ img{
     <div class="addon-card verify-layout">
       <div>
         <h3>पत्रकार की पहचान जांचें</h3>
-        <p class="muted">Reporter ID कार्ड पर दिए गए ID नंबर को दर्ज करें या QR कोड स्कैन करें। सत्यापन का परिणाम सीधे आधिकारिक रिकॉर्ड से आएगा।</p>
+        <p class="muted">Reporter ID कार्ड पर दिए गए ID नंबर को दर्ज करें। सत्यापन का परिणाम सीधे आधिकारिक रिकॉर्ड से आएगा।</p>
         <form id="verifyReporterForm" class="addon-form">
           <label for="verifyReporterCode">Reporter ID नंबर</label>
           <div class="inline-form"><input id="verifyReporterCode" maxlength="40" placeholder="जैसे UPDN-2026-00001" required><button class="primary-btn" type="submit">सत्यापित करें</button></div>
         </form>
         <div id="reporterVerifyResult" class="verify-result" aria-live="polite">सत्यापन के लिए ID नंबर दर्ज करें।</div>
-      </div>
-      <div class="scan-panel">
-        <h3>📷 QR कोड स्कैन करें</h3>
-        <div id="reporterQrScanner"></div>
-        <button type="button" class="outline-btn" id="startReporterScan">कैमरा शुरू करें</button>
-        <button type="button" class="outline-btn" id="stopReporterScan" hidden>कैमरा बंद करें</button>
-        <p class="muted tiny-note">कैमरा अनुमति आवश्यक है। यह सुविधा HTTPS वेबसाइट पर बेहतर काम करती है।</p>
       </div>
     </div>
   </div>
