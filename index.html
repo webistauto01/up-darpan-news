@@ -1005,7 +1005,7 @@ img{
       <a href="#" class="active">⌂ होम</a>
       <a href="#latestNews">ताजा खबरें</a>
       <a href="#trendingNews">ट्रेंडिंग</a>
-      <a href="#reporterVerify">प्रेस ID सत्यापन</a>
+      <a href="#reporterVerify">Reporter ID सत्यापन</a>
       <a href="#citizenSubmit">खबर भेजें</a>
       <a href="#aboutSection">हमारे बारे में</a>
       <a href="#contactSection">संपर्क करें</a>
@@ -1157,13 +1157,13 @@ img{
 <!-- REPORTER ID VERIFICATION -->
 <section class="section addon-section" id="reporterVerify">
   <div class="container">
-    <div class="section-heading"><h2>🪪 प्रेस ID सत्यापन</h2><span class="muted">Official Reporter Verification</span></div>
+    <div class="section-heading"><h2>🪪 Reporter ID सत्यापन</h2><span class="muted">Official Reporter Verification</span></div>
     <div class="addon-card verify-layout">
       <div>
         <h3>पत्रकार की पहचान जांचें</h3>
-        <p class="muted">प्रेस ID कार्ड पर दिए गए ID नंबर को दर्ज करें या QR कोड स्कैन करें। सत्यापन का परिणाम सीधे आधिकारिक रिकॉर्ड से आएगा।</p>
+        <p class="muted">Reporter ID कार्ड पर दिए गए ID नंबर को दर्ज करें या QR कोड स्कैन करें। सत्यापन का परिणाम सीधे आधिकारिक रिकॉर्ड से आएगा।</p>
         <form id="verifyReporterForm" class="addon-form">
-          <label for="verifyReporterCode">प्रेस ID नंबर</label>
+          <label for="verifyReporterCode">Reporter ID नंबर</label>
           <div class="inline-form"><input id="verifyReporterCode" maxlength="40" placeholder="जैसे UPDN-2026-00001" required><button class="primary-btn" type="submit">सत्यापित करें</button></div>
         </form>
         <div id="reporterVerifyResult" class="verify-result" aria-live="polite">सत्यापन के लिए ID नंबर दर्ज करें।</div>
@@ -2511,7 +2511,7 @@ img{
 
     <!-- REPORTER / PRESS ID MANAGEMENT -->
     <div class="admin-manage-card addon-admin-card" id="reporterManagement">
-      <div class="admin-card-heading"><div><h3>🪪 पत्रकार एवं प्रेस ID प्रबंधन</h3><p>पत्रकार जोड़ें, डिजिटल ID जारी करें और कार्ड प्रिंट करें।</p></div><button type="button" class="outline-btn" id="refreshReportersBtn">↻ सूची अपडेट</button></div>
+      <div class="admin-card-heading"><div><h3>🪪 पत्रकार एवं Reporter ID प्रबंधन</h3><p>पत्रकार जोड़ें, डिजिटल ID जारी करें और कार्ड प्रिंट करें।</p></div><button type="button" class="outline-btn" id="refreshReportersBtn">↻ सूची अपडेट</button></div>
       <form id="reporterForm" class="addon-form">
         <div class="addon-grid">
           <div><label for="reporterName">पत्रकार का पूरा नाम *</label><input id="reporterName" maxlength="120" required></div>
@@ -5868,7 +5868,7 @@ function setAddonStatus(id,message){const el=getElement(id);if(el)el.textContent
 async function verifyReporterCode(code){
   const clean=String(code||'').trim().toUpperCase();
   const result=getElement('reporterVerifyResult');
-  if(!clean){if(result)result.textContent='कृपया प्रेस ID नंबर दर्ज करें।';return;}
+  if(!clean){if(result)result.textContent='कृपया Reporter ID नंबर दर्ज करें।';return;}
   if(result){result.className='verify-result';result.textContent='रिकॉर्ड जांचा जा रहा है...';}
   try{
     const {data,error}=await supabaseClient.rpc('verify_reporter',{p_code:clean});
@@ -5930,8 +5930,8 @@ function renderReporterCard(row) {
       </div>
 
       <div class="id-press-band">
-        <b>PRESS</b>
-        <span>OFFICIAL PRESS IDENTITY CARD</span>
+        <b>REPORTER</b>
+        <span>OFFICIAL REPORTER ID CARD</span>
       </div>
 
       <div class="id-person">
@@ -6099,7 +6099,7 @@ getElement('reporterForm')?.addEventListener('submit',async e=>{
     setAddonStatus('reporterAdminStatus','पत्रकार रिकॉर्ड सेव किया जा रहा है...');
     const {data,error}=await supabaseClient.from('reporter_cards').insert(row).select().single();
     if(error) throw error;
-    setAddonStatus('reporterAdminStatus','पत्रकार रिकॉर्ड और प्रेस ID सफलतापूर्वक जारी हुई: '+data.reporter_code);
+    setAddonStatus('reporterAdminStatus','पत्रकार रिकॉर्ड और Reporter ID सफलतापूर्वक जारी हुई: '+data.reporter_code);
     e.target.reset();
     getElement('reporterDistrict').value='कौशाम्बी';
     if(getElement('reporterPhotoPreview')) getElement('reporterPhotoPreview').textContent='';
