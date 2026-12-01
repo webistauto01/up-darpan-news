@@ -4635,7 +4635,7 @@ function renderNews(newsList) {
 
         return `
             <article class="news-card"
-                data-news-id="${Number(news.id)}"
+                data-news-id="${escapeHTML(String(news.id ?? ''))}"
                 tabindex="0"
                 role="button">
 
@@ -4687,10 +4687,10 @@ if (publicNewsGrid) {
 
         if (!card) return;
 
-        const id = Number(card.dataset.newsId);
+        const id = String(card.dataset.newsId ?? "");
 
         const news = allNewsData.find(
-            item => Number(item.id) === id
+            item => String(item.id ?? "") === id
         );
 
         if (news) {
@@ -5689,7 +5689,7 @@ function renderTrendingNews(newsList) {
 
             return `
                 <div class="trending-item"
-                    data-trending-id="${Number(news.id)}"
+                    data-trending-id="${escapeHTML(String(news.id ?? ''))}"
                     style="cursor:pointer">
 
                     <span>${index + 1}</span>
@@ -5714,7 +5714,7 @@ document.addEventListener("click", function(e) {
     if (!item) return;
 
     const news = allNewsData.find(
-        n => Number(n.id) === Number(item.dataset.trendingId)
+        n => String(n.id ?? "") === String(item.dataset.trendingId ?? "")
     );
 
     if (news) {
