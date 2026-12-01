@@ -3774,8 +3774,10 @@ function escapeHTML(value){
 // 2. CURRENT YEAR
 // =====================================
 
-document.getElementById("currentYear").textContent =
-  new Date().getFullYear();
+const currentYearElement = document.getElementById("currentYear");
+if (currentYearElement) {
+  currentYearElement.textContent = new Date().getFullYear();
+}
 
 
 // =====================================
@@ -3900,58 +3902,61 @@ document.getElementById("contactForm").addEventListener("submit",function(event)
 // 7. NEWS READER
 // =====================================
 
-let currentReaderNews = null;
+window.currentReaderNews = null;
 let readerFontSize = 18;
 
 function openNewsReader(news){
 
   if(!news || !news.title) return;
 
-  currentReaderNews = news;
+  window.currentReaderNews = news;
   readerFontSize = 18;
 
-  document.getElementById("readerCategory").textContent =
-    news.category || "समाचार";
+  const readerCategory = document.getElementById("readerCategory");
+  const readerTitle = document.getElementById("readerTitle");
+  const readerDate = document.getElementById("readerDate");
 
-  document.getElementById("readerTitle").textContent =
-    news.title;
+  if (!readerCategory || !readerTitle || !readerDate) {
+    console.error("NEWS READER ERROR: required reader elements are missing");
+    return;
+  }
 
-  document.getElementById("readerDate").textContent =
-    news.created_at
-      ? new Date(news.created_at).toLocaleString("hi-IN")
-      : "ताजा खबर";
+  readerCategory.textContent = news.category || "समाचार";
+  readerTitle.textContent = news.title;
+  readerDate.textContent = news.created_at
+    ? new Date(news.created_at).toLocaleString("hi-IN")
+    : "ताजा खबर";
 
   const readerImage = document.getElementById("readerImage");
   const readerPlaceholder = document.getElementById("readerImagePlaceholder");
 
-  if(news.image_url){
-
-    readerImage.src = news.image_url;
-    readerImage.hidden = false;
-    readerPlaceholder.style.display = "none";
-
-    readerImage.onerror = function(){
-
+  if (readerImage && readerPlaceholder) {
+    if (news.image_url) {
+      readerImage.src = news.image_url;
+      readerImage.hidden = false;
+      readerPlaceholder.style.display = "none";
+      readerImage.onerror = function () {
+        readerImage.hidden = true;
+        readerPlaceholder.style.display = "block";
+      };
+    } else {
+      readerImage.removeAttribute("src");
       readerImage.hidden = true;
       readerPlaceholder.style.display = "block";
-
-    };
-
-  }else{
-
-    readerImage.removeAttribute("src");
-    readerImage.hidden = true;
-    readerPlaceholder.style.display = "block";
-
+    }
   }
 
-  document.getElementById("readerBody").textContent =
-    news.content || "इस खबर की पूरी जानकारी उपलब्ध नहीं है।";
-
-  document.getElementById("readerBody").style.fontSize =
-    readerFontSize + "px";
-
+  const readerBody = document.getElementById("readerBody");
   const reader = document.getElementById("newsReader");
+
+  if (!readerBody || !reader) {
+    console.error("NEWS READER ERROR: reader content or overlay element is missing");
+    return;
+  }
+
+  readerBody.textContent =
+    news.content || "इस खबर की पूरी जानकारी उपलब्ध नहीं है।";
+  readerBody.style.fontSize = readerFontSize + "px";
 
   reader.classList.add("active");
   reader.setAttribute("aria-hidden","false");
@@ -4014,13 +4019,13 @@ document.getElementById("fontDecrease").addEventListener("click",function(){
 
 function getNewsShareURL(){
 
-  if(!currentReaderNews) return window.location.href;
+  if(!window.currentReaderNews) return window.location.href;
 
   const url = new URL(window.location.href);
 
-  if(currentReaderNews.id){
+  if(window.currentReaderNews.id){
 
-    url.searchParams.set("news",currentReaderNews.id);
+    url.searchParams.set("news",window.currentReaderNews.id);
 
   }
 
@@ -4030,14 +4035,14 @@ function getNewsShareURL(){
 
 async function shareCurrentNews(){
 
-  if(!currentReaderNews) return;
+  if(!window.currentReaderNews) return;
 
   const shareData = {
 
-    title:currentReaderNews.title || "UP Darpan News",
+    title:window.currentReaderNews.title || "UP Darpan News",
 
     text:
-      (currentReaderNews.title || "समाचार") +
+      (window.currentReaderNews.title || "समाचार") +
       " - UP Darpan News",
 
     url:getNewsShareURL()
@@ -4083,10 +4088,10 @@ document.getElementById("shareNewsBtn").addEventListener(
 
 document.getElementById("shareWhatsApp").addEventListener("click",function(){
 
-  if(!currentReaderNews) return;
+  if(!window.currentReaderNews) return;
 
   const text =
-    currentReaderNews.title + "\n" + getNewsShareURL();
+    window.currentReaderNews.title + "\n" + getNewsShareURL();
 
   window.open(
     "https://wa.me/?text=" + encodeURIComponent(text),
@@ -6140,3 +6145,69 @@ if(location.hash.startsWith('#verify=')){
 
 </body>
 </html>
+
+
+<!-- NEWS CARD CLICK FALLBACK: delegated handler for cards across render cycles -->
+<script>
+(function () {
+  if (window.__upDarpanNewsClickFallbackInstalled) return;
+  window.__upDarpanNewsClickFallbackInstalled = true;
+
+  document.addEventListener("click", async function (event) {
+    const card = event.target && event.target.closest
+      ? event.target.closest("[data-news-id]")
+      : null;
+    if (!card) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const id = String(card.getAttribute("data-news-id") || "").trim();
+    if (!id) {
+      console.error("News card has no data-news-id");
+      return;
+    }
+
+    let news = Array.isArray(window.allNewsData)
+      ? window.allNewsData.find(item => String(item.id) === id)
+      : null;
+
+    // allNewsData may be scoped inside the original script; fetch the exact row
+    // from the same Supabase table used by the website if it isn't found.
+    if (!news && window.supabaseClient) {
+      const result = await window.supabaseClient
+        .from("news_posts")
+        .select("id,title,category,content,image_url,published,created_at")
+        .eq("id", id)
+        .maybeSingle();
+
+      if (result.error) {
+        console.error("NEWS CLICK LOAD ERROR:", result.error);
+        alert("खबर खोलने में समस्या हुई। कृपया इंटरनेट कनेक्शन और Supabase की जाँच करें।");
+        return;
+      }
+      news = result.data;
+    }
+
+    if (!news) {
+      console.error("Clicked news not found:", id);
+      alert("यह खबर नहीं मिल रही है। कृपया पेज को रीफ्रेश करके दोबारा प्रयास करें।");
+      return;
+    }
+
+    if (typeof window.openNewsReader === "function") {
+      window.openNewsReader({
+        id: news.id,
+        title: news.title,
+        category: news.category,
+        created_at: news.created_at,
+        image_url: news.image_url,
+        content: news.content
+      });
+    } else {
+      console.error("openNewsReader function is unavailable");
+      alert("खबर पढ़ने वाला पैनल लोड नहीं हुआ। कृपया पेज रीफ्रेश करें।");
+    }
+  }, true);
+})();
+</script>
