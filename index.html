@@ -987,10 +987,6 @@ img{
 
     <div class="header-actions">
 
-      <button class="login-btn" id="loginBtn" type="button" onclick="openLogin()">
-        Admin Login
-      </button>
-
       <button class="logout-btn" id="logoutBtn" type="button" onclick="logout()">
         Logout
       </button>
@@ -3330,16 +3326,15 @@ img{
 
     <div class="footer-bottom">
 
-      <div>
-        © <span id="currentYear"></span>
-        <strong>UP Darpan News</strong>.
-        सर्वाधिकार सुरक्षित।
+      <div class="footer-copyright">
+        <div class="footer-company-copyright">© 2026 Webist Community pvt ltd</div>
       </div>
 
       <div class="footer-bottom-links">
         <a href="#privacyPolicy">Privacy Policy</a>
         <a href="#disclaimer">Disclaimer</a>
         <a href="#contactSection">Contact</a>
+        <button class="login-btn footer-admin-login" id="loginBtn" type="button" onclick="openLogin()">Admin Login</button>
       </div>
 
     </div>
@@ -3523,6 +3518,17 @@ img{
   color:white;
 }
 
+.footer-copyright{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.footer-company-copyright{
+  color:#aab8c9;
+  font-size:11px;
+}
+
 .footer-bottom-links{
   display:flex;
   flex-wrap:wrap;
@@ -3572,6 +3578,18 @@ img{
   }
 }
 
+
+.footer-admin-login{
+  border:0;
+  background:var(--red);
+  color:#fff;
+  padding:8px 13px;
+  border-radius:7px;
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.footer-admin-login:hover{background:var(--red-dark);}
 </style>
 
 
